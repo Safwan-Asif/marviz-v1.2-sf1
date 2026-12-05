@@ -1,0 +1,657 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #F4F7FB;
+  --bg-secondary: #EBF1FA;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-glass-strong: rgba(255, 255, 255, 0.96);
+  --bg-glass-subtle: rgba(235, 241, 250, 0.78);
+  --bg-nav: rgba(255, 255, 255, 0.94);
+  --border-glass: #D5E2F2;
+  --border-glass-strong: #008DFF;
+  --text-primary: #0B1D36;
+  --text-secondary: #475E7D;
+  --text-muted: #647D9E;
+  --accent-primary: #0066FF;
+  --accent-cyan: #008DFF;
+  --accent-primary-hover: #0052CC;
+  --accent-soft: rgba(0, 102, 255, 0.10);
+  --badge-alert: #EF4444;
+  --warning-amber: #FFB800;
+  --success-green: #22C55E;
+  --glass-shadow: 0 10px 30px -10px rgba(2, 13, 31, 0.09), 0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.dark {
+  --bg-canvas: #020D1F;
+  --bg-secondary: #04152B;
+  --bg-glass: rgba(6, 28, 53, 0.84);
+  --bg-glass-strong: rgba(11, 37, 66, 0.94);
+  --bg-glass-subtle: rgba(11, 37, 66, 0.62);
+  --bg-nav: rgba(4, 21, 43, 0.92);
+  --border-glass: rgba(16, 72, 120, 0.78);
+  --border-glass-strong: rgba(0, 141, 255, 0.55);
+  --text-primary: #F1F5FF;
+  --text-secondary: #A5B8D5;
+  --text-muted: #647D9E;
+  --accent-primary: #0066FF;
+  --accent-cyan: #00C8FF;
+  --accent-primary-hover: #008DFF;
+  --accent-soft: rgba(0, 102, 255, 0.18);
+  --badge-alert: #EF4444;
+  --warning-amber: #FFB800;
+  --success-green: #22C55E;
+  --glass-shadow: 0 16px 40px -12px rgba(2, 13, 31, 0.82), 0 1px 0 0 rgba(0, 200, 255, 0.07) inset;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+}
+
+.font-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.btn-electric-blue {
+  background: linear-gradient(135deg, #00B7FF 0%, #007AFF 45%, #0054E9 100%);
+  color: #F1F5FF;
+  box-shadow: 0 10px 28px -6px rgba(0, 122, 255, 0.52), 0 0 0 1px rgba(0, 200, 255, 0.35) inset;
+}
+.btn-electric-blue:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow: 0 14px 34px -6px rgba(0, 141, 255, 0.65), 0 0 0 1px rgba(0, 200, 255, 0.5) inset;
+}
+
+.btn-emerald-glow {
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 60%, #15803D 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 28px -6px rgba(34, 197, 94, 0.45), 0 0 0 1px rgba(134, 239, 172, 0.35) inset;
+}
+.btn-emerald-glow:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+/* Deep Navy Atmospheric Canvas & Midnight Glass Surfaces */
+.pjp-atmospheric-canvas {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(0, 122, 255, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 82% 84%, rgba(0, 200, 255, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #F4F7FB 0%, #EBF1FA 100%);
+}
+.dark .pjp-atmospheric-canvas {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(0, 122, 255, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 18% 82%, rgba(0, 200, 255, 0.10) 0%, transparent 46%),
+    linear-gradient(180deg, #020D1F 0%, #04152B 55%, #020D1F 100%);
+}
+
+/* Frosted Glass Surface Utilities (GPU-light for smooth 60/120fps scroll) */
+.glass-panel {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel-strong {
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass-strong);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-subtle {
+  background: var(--bg-glass-subtle);
+  border: 1px solid var(--border-glass);
+}
+
+.glass-nav {
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--border-glass);
+}
+
+.glass-capsule-dock {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 102, 255, 0.20);
+  box-shadow: 0 12px 28px -8px rgba(2, 13, 31, 0.14), 0 1px 0 0 rgba(255, 255, 255, 0.95) inset;
+}
+.dark .glass-capsule-dock {
+  background: rgba(6, 24, 49, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 200, 255, 0.24);
+  box-shadow: 0 14px 34px -10px rgba(0, 8, 24, 0.90), 0 0 22px -8px rgba(0, 141, 255, 0.30), 0 1px 0 0 rgba(0, 200, 255, 0.20) inset;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   MARVIZ AI — Overview Visual Intelligence Scoped Surfaces
+   ========================================================= */
+.ov-scope {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-primary: #0B1D36;
+  --text-secondary: #475E7D;
+  --text-muted: #647D9E;
+}
+
+.dark .ov-scope {
+  --text-primary: #F5F7FA;
+  --text-secondary: #A4B9D1;
+  --text-muted: #7289A6;
+}
+
+.ov-scope .font-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.ov-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-atmospheric-canvas {
+  background-color: #EEF3FA;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cpath d='M0 120 L120 0 M120 240 L240 120 M0 240 L240 0' stroke='rgba(0,102,255,0.055)' stroke-width='0.75'/%3E%3Cpath d='M0 48 Q60 22 120 48 T240 48' stroke='rgba(0,102,255,0.10)' stroke-width='0.95'/%3E%3Cpath d='M0 108 Q60 134 120 108 T240 108' stroke='rgba(13,148,136,0.085)' stroke-width='0.85'/%3E%3Cpath d='M0 168 Q60 144 120 168 T240 168' stroke='rgba(99,102,241,0.075)' stroke-width='0.85'/%3E%3Cpath d='M0 222 Q60 244 120 222 T240 222' stroke='rgba(0,102,255,0.07)' stroke-width='0.75'/%3E%3Cpath d='M116 120 H124 M120 116 V124' stroke='rgba(0,102,255,0.20)' stroke-width='0.9'/%3E%3Ccircle cx='60' cy='35' r='1.35' fill='rgba(0,102,255,0.24)'/%3E%3Ccircle cx='180' cy='180' r='1.35' fill='rgba(13,148,136,0.22)'/%3E%3C/svg%3E"),
+    linear-gradient(
+      126deg,
+      transparent 22%,
+      rgba(0, 141, 255, 0.06) 40%,
+      rgba(13, 148, 136, 0.05) 47%,
+      rgba(99, 102, 241, 0.035) 53%,
+      transparent 68%
+    ),
+    linear-gradient(160deg, #F8FAFE 0%, #EEF3FB 48%, #E4EDF8 100%);
+  background-size: 240px 240px, 100% 100%, 100% 100%;
+}
+
+.dark .ov-atmospheric-canvas {
+  background-color: #020813;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cpath d='M0 120 L120 0 M120 240 L240 120 M0 240 L240 0' stroke='rgba(56,189,248,0.065)' stroke-width='0.75'/%3E%3Cpath d='M0 48 Q60 22 120 48 T240 48' stroke='rgba(0,212,255,0.14)' stroke-width='1'/%3E%3Cpath d='M0 108 Q60 134 120 108 T240 108' stroke='rgba(20,184,166,0.12)' stroke-width='0.9'/%3E%3Cpath d='M0 168 Q60 144 120 168 T240 168' stroke='rgba(129,140,248,0.11)' stroke-width='0.9'/%3E%3Cpath d='M0 222 Q60 244 120 222 T240 222' stroke='rgba(0,212,255,0.09)' stroke-width='0.8'/%3E%3Cpath d='M116 120 H124 M120 116 V124' stroke='rgba(0,212,255,0.28)' stroke-width='1'/%3E%3Ccircle cx='60' cy='35' r='1.4' fill='rgba(0,212,255,0.34)'/%3E%3Ccircle cx='180' cy='180' r='1.4' fill='rgba(20,184,166,0.30)'/%3E%3C/svg%3E"),
+    linear-gradient(
+      126deg,
+      transparent 20%,
+      rgba(0, 200, 255, 0.09) 39%,
+      rgba(16, 185, 129, 0.06) 45%,
+      rgba(99, 102, 241, 0.05) 51%,
+      transparent 66%
+    ),
+    linear-gradient(160deg, #020813 0%, #051225 46%, #031B30 78%, #020916 100%);
+  background-size: 240px 240px, 100% 100%, 100% 100%;
+}
+
+.ov-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 24px -14px rgba(2, 13, 31, 0.10), 0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+}
+.dark .ov-panel {
+  background: linear-gradient(180deg, rgba(8, 30, 58, 0.90) 0%, rgba(5, 21, 44, 0.94) 100%);
+  border: 1px solid rgba(148, 185, 232, 0.14);
+  box-shadow: 0 14px 32px -16px rgba(1, 7, 19, 0.90), 0 1px 0 0 rgba(0, 200, 255, 0.08) inset;
+}
+
+.ov-panel-elevated {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 102, 255, 0.18);
+  box-shadow: 0 16px 36px -16px rgba(0, 82, 204, 0.16), 0 1px 0 0 #FFFFFF inset;
+}
+.dark .ov-panel-elevated {
+  background: linear-gradient(165deg, rgba(11, 39, 72, 0.95) 0%, rgba(5, 22, 46, 0.97) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 200, 255, 0.24);
+  box-shadow: 0 18px 40px -16px rgba(0, 8, 24, 0.95), 0 1px 0 0 rgba(0, 200, 255, 0.14) inset;
+}
+
+.ov-chart-well {
+  background: rgba(235, 242, 252, 0.65);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+.dark .ov-chart-well {
+  background: rgba(2, 13, 31, 0.56);
+  border: 1px solid rgba(148, 185, 232, 0.09);
+}
+
+.ov-glass {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 20px -14px rgba(2, 13, 31, 0.08), 0 1px 0 0 rgba(255, 255, 255, 0.85) inset;
+}
+.dark .ov-glass {
+  background: rgba(7, 28, 53, 0.84);
+  border: 1px solid rgba(148, 185, 232, 0.12);
+  box-shadow: 0 12px 28px -16px rgba(2, 13, 31, 0.84), 0 1px 0 0 rgba(0, 200, 255, 0.06) inset;
+}
+
+.ov-glass-strong {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 102, 255, 0.18);
+  box-shadow: 0 16px 36px -14px rgba(2, 13, 31, 0.16), 0 1px 0 0 rgba(255, 255, 255, 0.95) inset;
+}
+.dark .ov-glass-strong {
+  background: rgba(8, 28, 54, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 200, 255, 0.24);
+  box-shadow: 0 18px 40px -16px rgba(0, 8, 24, 0.94), 0 1px 0 0 rgba(0, 200, 255, 0.12) inset;
+}
+
+.ov-glass-recessed {
+  background: rgba(235, 241, 250, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+}
+.dark .ov-glass-recessed {
+  background: rgba(4, 17, 36, 0.82);
+  border: 1px solid rgba(148, 185, 232, 0.09);
+}
+
+/* More Workspace — Premium Enterprise Digital Cockpit Surfaces */
+.cockpit-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #D5E2F2;
+  box-shadow: 0 10px 26px -14px rgba(2, 13, 31, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.dark .cockpit-panel {
+  background: linear-gradient(180deg, rgba(6, 28, 53, 0.95) 0%, rgba(4, 21, 43, 0.97) 100%);
+  border: 1px solid #104878;
+  box-shadow: 0 14px 32px -16px rgba(1, 7, 19, 0.90), inset 0 1px 0 rgba(0, 200, 255, 0.08);
+}
+
+.cockpit-surface-elevated {
+  background: #F8FBFF;
+  border: 1px solid #D5E2F2;
+}
+.dark .cockpit-surface-elevated {
+  background: #0B2542;
+  border: 1px solid #104878;
+  box-shadow: inset 0 1px 0 rgba(0, 200, 255, 0.07);
+}
+
+.cockpit-header-glow {
+  background:
+    radial-gradient(ellipse 70% 110% at 18% 0%, rgba(0, 102, 255, 0.12) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 90% at 88% 15%, rgba(0, 141, 255, 0.08) 0%, transparent 70%);
+}
+.dark .cockpit-header-glow {
+  background:
+    radial-gradient(ellipse 75% 120% at 18% 0%, rgba(0, 102, 255, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 95% at 88% 10%, rgba(0, 200, 255, 0.14) 0%, transparent 68%);
+}
+
+/* Fade-in entrance */
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSoft 0.22s ease-out forwards;
+}
+
+/* Scanner Light-Band Processing Sweep Animation */
+@keyframes scan-sweep {
+  0% {
+    top: -20%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 1.6s ease-in-out infinite;
+}
+
+/* AI Laser Rod Vertical Scanning Beam */
+@keyframes scanLaserRod {
+  0% {
+    top: 2%;
+    opacity: 0.85;
+  }
+  50% {
+    top: 94%;
+    opacity: 1;
+  }
+  100% {
+    top: 2%;
+    opacity: 0.85;
+  }
+}
+
+.animate-scan-laser-rod {
+  animation: scanLaserRod 2.2s ease-in-out infinite;
+  will-change: top, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep {
+    animation: none;
+    top: 50%;
+    opacity: 0.4;
+  }
+  .animate-scan-laser-rod {
+    animation: none;
+    top: 50%;
+    opacity: 0.8;
+  }
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* Custom organic scrollbar for bounded list areas */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 102, 255, 0.24);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(0, 141, 255, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 102, 255, 0.45);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 200, 255, 0.55);
+}
+
+/* =========================================================
+   Native <select> option fallback colors for Light & Dark
+   ========================================================= */
+select option {
+  background-color: #FFFFFF;
+  color: #0B1D36;
+}
+.dark select option {
+  background-color: #04152B;
+  color: #F1F5FF;
+}
+
+/* =========================================================
+   MARVIZ AI — MT Field Sales Tactical Map Design Tokens
+   ========================================================= */
+:root {
+  --map-glass-bg: rgba(255, 255, 255, 0.88);
+  --map-glass-strong: rgba(255, 255, 255, 0.96);
+  --map-glass-border: rgba(15, 41, 78, 0.14);
+  --map-glass-border-strong: rgba(0, 102, 255, 0.38);
+  --map-text-primary: #0B1D36;
+  --map-text-secondary: #435776;
+  --map-text-muted: #647D9E;
+  --map-blue: #0066FF;
+  --map-cyan: #008DFF;
+  --map-teal: #008DFF;
+  --map-green: #22C55E;
+  --map-amber: #FFB800;
+  --map-red: #EF4444;
+  --map-grey: #647D9E;
+  --map-cta-blue: #0066FF;
+  --map-cta-blue-hover: #008DFF;
+}
+
+.dark {
+  --map-glass-bg: rgba(6, 28, 53, 0.84);
+  --map-glass-strong: rgba(11, 37, 66, 0.94);
+  --map-glass-border: rgba(16, 72, 120, 0.82);
+  --map-glass-border-strong: rgba(0, 141, 255, 0.65);
+  --map-text-primary: #F1F5FF;
+  --map-text-secondary: #A5B8D5;
+  --map-text-muted: #647D9E;
+  --map-blue: #0066FF;
+  --map-cyan: #00C8FF;
+  --map-teal: #008DFF;
+}
+
+.marviz-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(244, 247, 251, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 41, 78, 0.12);
+  box-shadow: 0 12px 28px -14px rgba(15, 41, 78, 0.22), 0 1px 0 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.dark .marviz-glass {
+  background: linear-gradient(180deg, rgba(8, 30, 58, 0.88) 0%, rgba(5, 21, 44, 0.92) 100%);
+  border: 1px solid rgba(148, 185, 232, 0.14);
+  box-shadow: 0 14px 32px -16px rgba(1, 7, 19, 0.90), 0 1px 0 0 rgba(0, 200, 255, 0.08) inset;
+}
+
+.marviz-glass-strong {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 245, 252, 0.98) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 102, 255, 0.24);
+  box-shadow: 0 18px 36px -14px rgba(15, 41, 78, 0.28), 0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.dark .marviz-glass-strong {
+  background: linear-gradient(165deg, rgba(11, 39, 72, 0.95) 0%, rgba(5, 22, 46, 0.97) 100%);
+  border: 1px solid rgba(0, 200, 255, 0.24);
+  box-shadow: 0 18px 40px -16px rgba(0, 8, 24, 0.95), 0 1px 0 0 rgba(0, 200, 255, 0.14) inset;
+}
+
+/* Leaflet container tuning for architectural topographic tactical map */
+.marviz-leaflet-container {
+  width: 100%;
+  height: 100%;
+  background-color: #E8EFF8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cpath d='M0 120 L120 0 M120 240 L240 120 M0 240 L240 0' stroke='rgba(0,102,255,0.06)' stroke-width='0.75'/%3E%3Cpath d='M0 48 Q60 22 120 48 T240 48' stroke='rgba(0,102,255,0.11)' stroke-width='1'/%3E%3Cpath d='M0 108 Q60 134 120 108 T240 108' stroke='rgba(0,141,255,0.09)' stroke-width='0.9'/%3E%3Cpath d='M0 168 Q60 144 120 168 T240 168' stroke='rgba(99,102,241,0.09)' stroke-width='0.9'/%3E%3Cpath d='M116 120 H124 M120 116 V124' stroke='rgba(0,102,255,0.20)' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #EDF2FA 0%, #E3ECF8 46%, #D9E5F5 78%, #EAEFF7 100%);
+  background-size: 240px 240px, 100% 100%;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  outline: none;
+}
+
+.dark .marviz-leaflet-container {
+  background-color: #020813;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cpath d='M0 120 L120 0 M120 240 L240 120 M0 240 L240 0' stroke='rgba(56,189,248,0.065)' stroke-width='0.75'/%3E%3Cpath d='M0 48 Q60 22 120 48 T240 48' stroke='rgba(0,212,255,0.14)' stroke-width='1'/%3E%3Cpath d='M0 108 Q60 134 120 108 T240 108' stroke='rgba(20,184,166,0.12)' stroke-width='0.9'/%3E%3Cpath d='M0 168 Q60 144 120 168 T240 168' stroke='rgba(129,140,248,0.11)' stroke-width='0.9'/%3E%3Cpath d='M116 120 H124 M120 116 V124' stroke='rgba(0,212,255,0.28)' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #020813 0%, #051225 46%, #031B30 78%, #020916 100%);
+}
+
+.marviz-tiles-satellite .leaflet-tile-pane {
+  filter: brightness(0.95) contrast(1.04) saturate(0.96);
+}
+.dark .marviz-tiles-satellite .leaflet-tile-pane {
+  filter: brightness(0.78) contrast(1.08) saturate(0.88);
+}
+
+/* Topographic terrain grading: crisp architectural light in Light Mode, dark inverted contour in Dark Mode */
+.marviz-tiles-tactical-terrain .leaflet-tile-pane {
+  filter: brightness(0.98) contrast(1.06) saturate(0.92);
+}
+.dark .marviz-tiles-tactical-terrain .leaflet-tile-pane {
+  filter: invert(93%) hue-rotate(194deg) brightness(0.84) contrast(1.24) saturate(0.55);
+}
+
+/* Street vector grading */
+.marviz-tiles-tactical-dark .leaflet-tile-pane {
+  filter: brightness(1.04) contrast(1.1) saturate(1.02);
+}
+.dark .marviz-tiles-tactical-dark .leaflet-tile-pane {
+  filter: brightness(1.08) contrast(1.16) saturate(1.05);
+}
+
+/* Subtle architectural contour & telemetry horizon overlay for GeoIntel map */
+.marviz-tactical-grid {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cpath d='M0 120 L120 0 M120 240 L240 120 M0 240 L240 0' stroke='rgba(0,102,255,0.05)' stroke-width='0.75'/%3E%3Cpath d='M0 48 Q60 22 120 48 T240 48' stroke='rgba(0,102,255,0.08)' stroke-width='0.9'/%3E%3Cpath d='M0 168 Q60 144 120 168 T240 168' stroke='rgba(0,141,255,0.07)' stroke-width='0.85'/%3E%3Cpath d='M116 120 H124 M120 116 V124' stroke='rgba(0,102,255,0.16)' stroke-width='0.9'/%3E%3C/svg%3E"),
+    repeating-radial-gradient(
+      circle at 88% 12%,
+      transparent 0,
+      transparent 62px,
+      rgba(0, 102, 255, 0.04) 62px,
+      rgba(0, 102, 255, 0.04) 63px
+    ),
+    linear-gradient(
+      126deg,
+      transparent 20%,
+      rgba(0, 102, 255, 0.05) 39%,
+      rgba(16, 185, 129, 0.03) 45%,
+      transparent 66%
+    );
+  background-size: 240px 240px, 100% 100%, 100% 100%;
+}
+
+.dark .marviz-tactical-grid {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cpath d='M0 120 L120 0 M120 240 L240 120 M0 240 L240 0' stroke='rgba(56,189,248,0.06)' stroke-width='0.75'/%3E%3Cpath d='M0 48 Q60 22 120 48 T240 48' stroke='rgba(0,212,255,0.12)' stroke-width='0.9'/%3E%3Cpath d='M0 168 Q60 144 120 168 T240 168' stroke='rgba(20,184,166,0.10)' stroke-width='0.85'/%3E%3Cpath d='M116 120 H124 M120 116 V124' stroke='rgba(0,212,255,0.22)' stroke-width='0.9'/%3E%3C/svg%3E"),
+    repeating-radial-gradient(
+      circle at 88% 12%,
+      transparent 0,
+      transparent 62px,
+      rgba(0, 212, 255, 0.055) 62px,
+      rgba(0, 212, 255, 0.055) 63px
+    ),
+    linear-gradient(
+      126deg,
+      transparent 20%,
+      rgba(0, 200, 255, 0.08) 39%,
+      rgba(16, 185, 129, 0.05) 45%,
+      transparent 66%
+    );
+}
+
+.marviz-leaflet-container .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: rgba(51, 65, 85, 0.88) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 9px !important;
+  line-height: 1.25 !important;
+  padding: 2px 6px !important;
+  border-radius: 6px 0 0 0;
+  border-top: 1px solid rgba(15, 41, 78, 0.14);
+  border-left: 1px solid rgba(15, 41, 78, 0.14);
+  max-width: 68vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 390 !important;
+}
+
+.dark .marviz-leaflet-container .leaflet-control-attribution {
+  background: rgba(7, 17, 31, 0.78) !important;
+  color: rgba(203, 213, 225, 0.86) !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.16);
+  border-left: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+@media (min-width: 768px) {
+  .marviz-leaflet-container .leaflet-control-attribution {
+    margin-bottom: 0px !important;
+  }
+}
+
+.marviz-leaflet-container .leaflet-control-attribution a {
+  color: #0066FF !important;
+}
+.dark .marviz-leaflet-container .leaflet-control-attribution a {
+  color: #7dd3fc !important;
+}
+
+/* Custom pin wrapper reset */
+.marviz-pin-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+@keyframes marvizBeaconPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0.85;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(2.25);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes marvizSelectedHalo {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.22);
+    opacity: 0.45;
+  }
+}
+
+.marviz-beacon-ring {
+  animation: marvizBeaconPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.marviz-selected-halo {
+  animation: marvizSelectedHalo 1.8s ease-in-out infinite;
+}
+
+/* Glowing SVG journey polyline */
+.marviz-route-glow {
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marviz-beacon-ring,
+  .marviz-selected-halo {
+    animation: none !important;
+    opacity: 0.65;
+  }
+}
+

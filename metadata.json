@@ -1,0 +1,8 @@
+{
+  "name": "Qatar Food Industries — Modern Trade Visit Audit",
+  "description": "High-speed zero-scroll mobile audit app for Qatar Food Industries (QFI) Modern Trade merchandisers featuring parallel compliance checks and AI shelf verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
